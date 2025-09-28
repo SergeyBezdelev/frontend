@@ -90,6 +90,16 @@ async function loadData() {
 
       <div class="divider"></div>
       
+      <div class="fetch-section">
+        <h2>Получить данные с сервера</h2>
+        <button @click="loadData" :disabled="fetching" class="fetch-btn">
+          {{ fetching ? 'Загрузка...' : 'Загрузить данные' }}
+        </button>
+        <div v-if="fetchedData" class="result-container">
+          <h3>Результат:</h3>
+          <pre>{{ fetchedData }}</pre>
+        </div>
+      </div>
     </div>
   </div>
 </template>
